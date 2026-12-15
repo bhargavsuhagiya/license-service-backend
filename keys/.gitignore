@@ -1,0 +1,3 @@
+# Never commit key material. Keep the folder, ignore its contents.
+*
+!.gitignore

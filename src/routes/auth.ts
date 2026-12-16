@@ -1,8 +1,14 @@
-/** Auth routes: login (public) + me (bearer token). */
+/** Auth routes: config + login (public) + me (bearer token). */
 import { Router } from "express";
 import { login, currentAdmin } from "../auth/authService.js";
+import { getKeycloakPublicConfig } from "../auth/keycloak.js";
 
 const router = Router();
+
+/** GET /auth/config -> public Keycloak OIDC configuration for the dashboard. */
+router.get("/config", (_req, res) => {
+  res.json({ keycloak: getKeycloakPublicConfig() });
+});
 
 /** POST /auth/login { email, password } -> { token, admin }. */
 router.post("/login", async (req, res, next) => {

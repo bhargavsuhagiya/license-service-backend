@@ -28,6 +28,7 @@ export interface AdminView {
 export interface TokenClaims {
   sub: string; // admin id
   email: string;
+  name?: string | null;
 }
 
 const view = (a: Admin): AdminView => ({ id: a.id, email: a.email, name: a.name });
@@ -89,6 +90,18 @@ export function verifyToken(token: string): TokenClaims {
 
 /** Load the current admin from a token (for GET /auth/me). */
 export async function currentAdmin(token: string): Promise<AdminView> {
+  const { isKeycloakEnabled, verifyKeycloakToken } = await import("./keycloak.js");
+  if (isKeycloakEnabled()) {
+    try {
+      const claims = await verifyKeycloakToken(token);
+      return { id: claims.sub, email: claims.email, name: claims.name ?? null };
+    } catch {
+      // Fall back to local JWT if configured.
+      if (!process.env.JWT_SECRET) {
+        throw new HttpError(401, "invalid or expired token");
+      }
+    }
+  }
   const claims = verifyToken(token);
   const admin = await Admin.findByPk(claims.sub);
   if (!admin) throw new HttpError(401, "account no longer exists");

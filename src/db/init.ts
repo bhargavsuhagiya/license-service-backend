@@ -38,9 +38,9 @@ async function applySchemaFixups(): Promise<void> {
     ALTER TABLE "clients" ADD COLUMN IF NOT EXISTS "tier" VARCHAR(255) NOT NULL DEFAULT 'free';
     ALTER TABLE "clients" ADD COLUMN IF NOT EXISTS "platform" VARCHAR(255);
     ALTER TABLE "clients" ADD COLUMN IF NOT EXISTS "android_package_name" VARCHAR(255);
-    ALTER TABLE "clients" ADD COLUMN IF NOT EXISTS "android_cert_sha256" VARCHAR(255);
     ALTER TABLE "clients" ADD COLUMN IF NOT EXISTS "ios_bundle_id" VARCHAR(255);
-    ALTER TABLE "clients" ADD COLUMN IF NOT EXISTS "ios_team_id" VARCHAR(255);
+    ALTER TABLE "clients" DROP COLUMN IF EXISTS "android_cert_sha256";
+    ALTER TABLE "clients" DROP COLUMN IF EXISTS "ios_team_id";
     ALTER TABLE "licenses" DROP COLUMN IF EXISTS "type";
     DROP TYPE IF EXISTS "enum_licenses_type";
   `);

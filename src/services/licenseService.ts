@@ -44,8 +44,6 @@ function buildPayload(args: {
     issuedAt,
     expiresAt,
     appId: limits.appId!,
-    iosTeamId: limits.iosTeamId ?? null,
-    androidCertSha256: limits.androidCertSha256 ?? null,
     features: limits.features ?? [],
   };
 }
@@ -97,8 +95,6 @@ export async function renewLicense(args: {
   const p = old.payloadJson;
   const limits: IssueLimits = {
     appId: p.appId,
-    iosTeamId: p.iosTeamId ?? undefined,
-    androidCertSha256: p.androidCertSha256 ?? undefined,
     features: p.features,
   };
 

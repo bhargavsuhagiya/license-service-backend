@@ -36,12 +36,10 @@ export class Client extends Model<
   declare status: CreationOptional<ClientStatus>;
   /** Billing tier — website signups default to 'free'. */
   declare tier: CreationOptional<string>;
-  /** App identity the client registers (used to bind the SDK license). */
+  /** App identity the client registers (used to bind the SDK license by package / bundle id). */
   declare platform: CreationOptional<string | null>;
   declare androidPackageName: CreationOptional<string | null>;
-  declare androidCertSha256: CreationOptional<string | null>;
   declare iosBundleId: CreationOptional<string | null>;
-  declare iosTeamId: CreationOptional<string | null>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
 }
@@ -68,9 +66,7 @@ Client.init(
     tier: { type: DataTypes.STRING, allowNull: false, defaultValue: "free" },
     platform: DataTypes.STRING,
     androidPackageName: DataTypes.STRING,
-    androidCertSha256: DataTypes.STRING,
     iosBundleId: DataTypes.STRING,
-    iosTeamId: DataTypes.STRING,
     createdAt: DataTypes.DATE,
     updatedAt: DataTypes.DATE,
   },

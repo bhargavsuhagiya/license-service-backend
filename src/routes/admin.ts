@@ -72,8 +72,6 @@ router.post("/clients/:id/approve", async (req, res, next) => {
       expiresInDays,
       limits: {
         appId,
-        androidCertSha256: client.androidCertSha256 ?? undefined,
-        iosTeamId: client.iosTeamId ?? undefined,
         features: ["issuance", "verification"],
       },
       actor: actorOf(req),

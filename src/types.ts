@@ -9,9 +9,10 @@ import type { KeyObject } from "node:crypto";
 export type LicenseStatus = "active" | "revoked" | "expired";
 
 /**
- * A license is always an SDK license now — bound to ONE company's app identity, with no
- * device/user cap. `appId` + the signing identity are what stop another company reusing the
- * file. (Portals are no longer license-file based; they are subscription-governed.)
+ * A license is always an SDK license now — bound to ONE company's app identity by `appId`
+ * (iOS bundle id / Android package name), with no device/user cap. `appId` is what stops
+ * another company reusing the file. (Portals are no longer license-file based; they are
+ * subscription-governed.)
  */
 export interface LicensePayload {
   /** Unique id, also the DB primary key. */
@@ -24,10 +25,6 @@ export interface LicensePayload {
   expiresAt: number;
   /** iOS bundle id / Android package name, e.g. "com.acme.wallet". */
   appId: string;
-  /** Apple Team ID (iOS). */
-  iosTeamId: string | null;
-  /** Android app signing certificate SHA-256 fingerprint. */
-  androidCertSha256: string | null;
   /** Enabled feature flags, e.g. ["issuance", "verification"]. */
   features: string[];
 }
@@ -61,7 +58,5 @@ export type PublicKeyMap = Record<string, string | KeyObject>;
 /** Shape the admin API accepts when issuing a license. */
 export interface IssueLimits {
   appId?: string;
-  iosTeamId?: string;
-  androidCertSha256?: string;
   features?: string[];
 }

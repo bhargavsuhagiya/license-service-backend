@@ -31,8 +31,6 @@ try {
     expiresInDays: 90,
     limits: {
       appId: "com.acme.wallet",
-      iosTeamId: "AB12CD34EF",
-      androidCertSha256: "A1:B2:C3:D4:E5",
       features: ["issuance", "verification"],
     },
     actor: "seed",

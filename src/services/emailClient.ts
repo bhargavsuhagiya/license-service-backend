@@ -35,7 +35,8 @@ export async function sendSdkLicenseEmail(params: SdkLicenseEmailParams): Promis
         to: params.to,
         userName: params.userName,
         companyName: params.companyName ?? undefined,
-        subject: params.subject ?? "Your Trustgrid SSI SDK License",
+        subject:
+          params.subject ?? "Your TrustGrid SSI SDK Access Request Has Been Approved",
         licenseBase64,
         expiresAt: params.expiresAt,
       }),

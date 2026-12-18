@@ -91,7 +91,12 @@ router.post("/clients/:id/approve", async (req, res, next) => {
           userName: client.firstName || client.companyName,
           companyName: client.companyName,
           licenseString: license.licenseString,
-          expiresAt: license.expiresAt.toISOString(),
+          // Human-readable expiry for the email body, e.g. "18 Jan 2026".
+          expiresAt: license.expiresAt.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          }),
         });
         emailed = true;
       } catch (e) {
